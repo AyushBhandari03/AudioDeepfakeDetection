@@ -1,0 +1,93 @@
+## Module 1 — Task 1.1: Project Setup and GitHub
+
+### Q1. What is the difference between Git and GitHub? Can Git work without GitHub?
+**Answer:** Git is a distributed version control system that tracks changes in files and maintains project history. GitHub is a cloud-based platform for hosting Git repositories and collaborating with developers.
+
+Yes, Git works independently of GitHub. Git commits are stored locally, and GitHub is only required when using it as a remote hosting service.
+
+### Q2. Why do we use virtual environments in Python projects?
+**Answer:** Virtual environments isolate project dependencies, allowing different projects to use different versions of the same library without conflicts.
+
+For example, one project may require NumPy 1.x while another requires NumPy 2.x. Separate virtual environments allow both to work independently.
+
+Virtual environments also simplify dependency management and improve reproducibility.
+
+### Q3. Why might a Python ML project run on Windows but fail in Google Colab? How would you debug it?
+**Answer:** A project may fail because of differences in operating systems, library versions, installed dependencies, file paths, available files, hardware or memory.
+
+To debug:
+1. Read the error traceback.
+2. Check required packages and their versions.
+3. Verify dataset and configuration file paths.
+4. Check whether CPU/GPU selection is correct.
+5. Check available memory and resources.
+6. Fix the identified problem and rerun the affected code.
+
+Using consistent dependencies, portable paths and modular code helps reduce these problems.
+
+## Module 1 — Task 1.2: Audio Loading and Inspection
+
+### Q1. What is the sampling rate of an audio signal, and what does a sampling rate of 16 kHz mean?
+
+**Answer:**
+
+Sampling rate is the number of audio samples recorded or processed per second.
+
+A sampling rate of 16 kHz means that **16,000 samples are recorded per second per channel**.
+
+For example, if we record 5 seconds of mono audio at 16 kHz:
+
+Number of samples = Sampling Rate × Duration
+
+= 16,000 × 5 = 80,000 samples
+
+Sampling rate is important because pretrained speech models typically require audio at a specific sampling rate.
+
+### Q2. Suppose an audio recording contains 96,000 samples at a sampling rate of 48,000 Hz. What is its duration, and how would you calculate it programmatically?
+
+**Answer:**
+
+The duration of an audio recording is calculated using:
+
+Duration = Number of audio frames / Sampling Rate
+
+= 96,000 / 48,000
+
+= **2 seconds**
+
+Python implementation:
+
+```python
+duration = waveform.shape[0] / sample_rate
+print("Duration:", duration)
+```
+
+Here:
+- `waveform.shape[0]` gives the number of audio frames.
+- `sample_rate` gives the number of samples per second.
+- Dividing them gives the duration in seconds.
+
+For multichannel audio, the number of channels does not change the duration.
+
+### Q3. Your pretrained speech model expects mono audio at 16 kHz, but the user uploads stereo audio recorded at 44.1 kHz. What problems could occur, and what preprocessing steps are necessary?
+
+**Answer:**
+
+Passing incompatible audio directly to the model may cause incorrect predictions, shape mismatches, or errors during feature extraction.
+
+Two problems exist:
+
+1. **Channel mismatch:** The model expects mono audio, but the input has two channels.
+2. **Sampling-rate mismatch:** The model expects 16 kHz audio, but the recording has a sampling rate of 44.1 kHz.
+
+**Required preprocessing:**
+
+1. Load the audio file.
+2. Convert stereo audio to mono, commonly by averaging the two channels.
+3. Resample the waveform from 44,100 Hz to 16,000 Hz using a proper resampling algorithm.
+4. Convert the waveform into the format and data type expected by the pretrained model, such as a one-dimensional `float32` array.
+5. Pass the processed waveform to the model.
+
+**Important:** Changing the sampling-rate variable from 44,100 to 16,000 does not actually resample the audio. We must transform the waveform itself.
+
+These steps ensure the audio meets the model's input requirements.
