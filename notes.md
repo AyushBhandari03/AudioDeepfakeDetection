@@ -91,3 +91,46 @@ Two problems exist:
 **Important:** Changing the sampling-rate variable from 44,100 to 16,000 does not actually resample the audio. We must transform the waveform itself.
 
 These steps ensure the audio meets the model's input requirements.
+
+## Module 1 — Task 1.3: Audio Standardization
+
+### Q1. What is the difference between stereo and mono audio? Why do we convert stereo to mono?
+
+**Answer:**
+
+Stereo audio contains two channels (left and right), whereas mono audio contains only one channel.
+
+A common way to convert stereo to mono is to calculate the average of the two channels:
+
+Mono = (Left + Right) / 2
+
+We convert stereo audio to mono because our planned WavLM model expects a single-channel waveform.
+
+Mono conversion and normalization are different operations. Mono conversion changes the number of channels, whereas normalization changes the amplitude scale.
+
+### Q2. An audio recording has a sampling rate of 48,000 Hz and a duration of 6 seconds. After resampling to 16,000 Hz, how many samples will it contain? Will its duration change?
+
+**Answer:**
+
+Number of samples = Sampling rate × Duration
+
+Original samples = 48,000 × 6 = 288,000
+
+Resampled samples = 16,000 × 6 = **96,000**
+
+The duration remains **6 seconds** because resampling changes the number of samples per second without changing the intended playback duration.
+
+Proper resampling also uses filtering to reduce aliasing.
+
+### Q3. What happens when we apply peak normalization to a waveform containing only zeros? How can we prevent the problem?
+
+**Answer:**
+
+A silent waveform has a maximum absolute amplitude of zero.
+
+Peak normalization divides each sample by the maximum absolute amplitude. For a silent waveform, this would cause division by zero, producing invalid values (`NaN`).
+
+We prevent this by checking whether the maximum absolute amplitude is greater than zero before dividing.
+
+If the maximum amplitude is zero, we return the original waveform unchanged.
+
