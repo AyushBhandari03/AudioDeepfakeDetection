@@ -134,3 +134,55 @@ We prevent this by checking whether the maximum absolute amplitude is greater th
 
 If the maximum amplitude is zero, we return the original waveform unchanged.
 
+## Module 1 — Task 1.4: Audio Visualization
+
+### Q1. What is the difference between an audio waveform and a spectrogram?
+
+**Answer:**
+
+A waveform represents how the amplitude of an audio signal changes over time.
+
+- X-axis: Time (seconds)
+- Y-axis: Amplitude
+
+A spectrogram represents how the frequency components of an audio signal change over time.
+
+- X-axis: Time (seconds)
+- Y-axis: Frequency (Hz)
+- Color intensity: Magnitude or strength of frequency components
+
+A waveform helps us observe signal amplitude, while a spectrogram helps us analyze the frequency content of audio over time.
+
+### Q2. What is the Short-Time Fourier Transform (STFT), and why is it used instead of a single Fourier Transform?
+
+**Answer:**
+
+The Short-Time Fourier Transform divides an audio signal into short, usually overlapping segments and applies a Fourier Transform to each segment.
+
+A single Fourier Transform identifies the frequencies present in the entire recording but does not show when individual frequencies occur.
+
+STFT provides both time and frequency information, allowing us to analyze how the frequency content changes throughout a recording.
+
+The STFT magnitude can be visualized as a spectrogram.
+
+### Q3. What do `nperseg` and `noverlap` mean in STFT? What happens when `nperseg` increases from 512 to 1024?
+
+**Answer:**
+
+`nperseg` specifies the number of audio samples in each STFT segment.
+
+`noverlap` specifies how many samples consecutive segments share.
+
+The hop length is calculated as:
+
+Hop length = nperseg − noverlap
+
+For `nperseg=512` and `noverlap=256`:
+
+Hop length = 512 − 256 = 256 samples.
+
+Increasing `nperseg` from 512 to 1024 generally improves frequency resolution because the analysis uses a longer audio segment.
+
+However, it reduces time localization, making it harder to identify exactly when a short sound event occurs.
+
+This is known as the **time-frequency resolution trade-off**.
