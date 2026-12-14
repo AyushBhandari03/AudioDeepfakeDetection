@@ -29,7 +29,6 @@ class AudioDeepfakeDataset(Dataset):
     def __getitem__(self, index):
         row = self.metadata.iloc[index]
 
-        # Construct the audio file path
         audio_id = row["audio_id"]
         audio_path = self.audio_dir / f"{audio_id}.flac"
 
@@ -38,10 +37,9 @@ class AudioDeepfakeDataset(Dataset):
                 f"Audio file not found: {audio_path}"
             )
 
-        # Convert string label to numerical label
         label = self.label_map[row["label"]]
 
-        # Load audio: shape [channels, samples]
+        # [channels, samples]
         waveform, sample_rate = torchaudio.load(str(audio_path))
         if sample_rate != 16000:
             raise ValueError(
@@ -49,25 +47,22 @@ class AudioDeepfakeDataset(Dataset):
                 f"for {audio_path.name}"
             )
 
-        # Convert stereo audio to mono
+        # stereo to mono
         if waveform.shape[0] > 1:
             waveform = waveform.mean(dim=0)
         else:
             waveform = waveform.squeeze(0)
-        # Standardize audio to 4 seconds (at 16 kHz)
         waveform = self.fix_audio_length(waveform)
-        # Return the waveform and its label
         return waveform, torch.tensor(label, dtype=torch.long)
 
     def fix_audio_length(self, waveform, target_length=64000):
-        # Handle waveforms shorter than target_length.
+        # pad if short
         if waveform.shape[0] < target_length:
             padding = target_length - waveform.shape[0]
             waveform = torch.nn.functional.pad(waveform, (0, padding))
-        # Handle waveforms longer than target_length.
+        # crop if long
         elif waveform.shape[0] > target_length:
             waveform = waveform[:target_length]
-        # Return the waveform unchanged if lengths match.
         else:
             pass
         return waveform

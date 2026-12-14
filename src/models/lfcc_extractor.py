@@ -27,13 +27,10 @@ class LFCCExtractor(nn.Module):
 
         lfcc = self.lfcc(waveform)
 
-        # First-order temporal difference
         delta = self.delta(lfcc)
 
-        # Second-order temporal difference
         delta_delta = self.delta(delta)
 
-        # Stack into three channels for CNN input
         features = torch.stack(
             [lfcc, delta, delta_delta],
             dim=1

@@ -11,7 +11,6 @@ class SeparableConvBlock(nn.Module):
         super().__init__()
 
         self.block = nn.Sequential(
-            # Depthwise convolution
             nn.Conv2d(
                 in_channels,
                 in_channels,
@@ -22,7 +21,6 @@ class SeparableConvBlock(nn.Module):
                 bias=False
             ),
 
-            # Pointwise convolution
             nn.Conv2d(
                 in_channels,
                 out_channels,
@@ -66,14 +64,12 @@ class LFCCCNNEncoder(nn.Module):
         # [B, 64000] -> [B, 3, 20, 401]
         x = self.lfcc(waveform)
 
-        # Extract local cepstral patterns
         x = self.cnn(x)
 
-        # Average over LFCC coefficient dimension
+        # mean over freq axis
         # [B, 128, F, T] -> [B, 128, T]
         x = x.mean(dim=2)
 
-        # Align temporal frames with WavLM
         x = F.interpolate(
             x,
             size=self.target_frames,

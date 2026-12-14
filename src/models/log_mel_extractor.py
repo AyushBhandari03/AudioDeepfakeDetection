@@ -28,7 +28,7 @@ class LogMelExtractor(nn.Module):
 
         log_mel = self.to_db(mel)
 
-        # Add channel dimension for ResNet
+        # channel dim for resnet
         log_mel = log_mel.unsqueeze(1)
 
         return log_mel

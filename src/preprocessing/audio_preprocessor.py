@@ -37,7 +37,6 @@ if __name__ == "__main__":
     print("Original sample rate:", sample_rate)
     print("Mono sample rate:", sample_rate)
 
-
     target_sample_rate = 16000
     resampled_waveform = resample_audio(
         mono_waveform, 
